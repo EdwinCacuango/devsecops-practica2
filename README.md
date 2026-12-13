@@ -12,8 +12,7 @@ Código fuente: fork de [Tiryoh/docker-ros2-desktop-vnc](https://github.com/Tiry
 | Syft | 1.57.2 |
 | Grype | 0.122.1 |
 
-Los comandos se ejecutan desde la raíz de este repositorio. `FORK` es la ruta al clon del fork y `IMAGE` el digest de `01-identificar-imagen/image-digest.txt`. Trivy y Syft necesitan una carpeta temporal en disco (`TMPDIR=./.tmp`) porque la imagen pesa ~4 GB.
-
+Los comandos se ejecutan desde la raíz de este repositorio. `FORK` es la ruta al clon del fork y `IMAGE` el digest de `01-identificar-imagen/image-digest.txt`.
 ---
 
 ## 1. Identificar la imagen
