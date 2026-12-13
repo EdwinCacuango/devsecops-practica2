@@ -1,0 +1,33 @@
+actions/cache/save	v6.1.0
+actions/checkout	v7.0.1
+aquasecurity/trivy-action	ed142fd0673e97e23eac54620cfb913e5ce36c25
+docker/build-push-action	v7.4.0
+docker/login-action	v4.6.0
+docker/metadata-action	v6.2.0
+docker/setup-buildx-action	v4.4.1
+docker/setup-qemu-action	v4.4.0
+/.github/actions/deploy/action.yml	
+./.github/actions/deploy	UNKNOWN
+/.github/actions/test/action.yml	
+./.github/actions/test	UNKNOWN
+github/codeql-action/upload-sarif	v4.39.1
+/.github/workflows/add-git-tag.yml	
+/.github/workflows/deploy-foxy.yml	
+/.github/workflows/deploy-humble.yml	
+/.github/workflows/deploy-iron.yml	
+/.github/workflows/deploy-jazzy.yml	
+/.github/workflows/deploy-kilted.yml	
+/.github/workflows/deploy-lyrical.yml	
+/.github/workflows/deploy-rolling.yml	
+/.github/workflows/test-foxy.yml	
+/.github/workflows/test-humble.yml	
+/.github/workflows/test-iron.yml	
+/.github/workflows/test-jazzy.yml	
+/.github/workflows/test-kilted.yml	
+/.github/workflows/test-lyrical.yml	
+/.github/workflows/test-rolling.yml	
+/.github/workflows/update-ros-apt-source.yml	
+/.github/workflows/update-trivy-cache.yaml	
+jlumbroso/free-disk-space	v1.3.1
+oras-project/setup-oras	v2.0.1
+Tiryoh/gha-jobid-action	v1.4.0

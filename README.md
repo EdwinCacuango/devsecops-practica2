@@ -1,0 +1,70 @@
+# Seguridad de la cadena de suministro – ROS 2 Jazzy
+
+Práctica DevSecOps in Autonomous Systems
+Imagen evaluada: `tiryoh/ros2-desktop-vnc:jazzy`
+Código fuente: fork de [Tiryoh/docker-ros2-desktop-vnc](https://github.com/Tiryoh/docker-ros2-desktop-vnc), commit `30abe98`
+
+## Herramientas
+
+| Herramienta | Versión |
+|---|---|
+| Trivy | 0.77.0 |
+| Syft | 1.57.2 |
+| Grype | 0.122.1 |
+
+Los comandos se ejecutan desde la raíz de este repositorio. `FORK` es la ruta al clon del fork y `IMAGE` el digest de `01-identificar-imagen/image-digest.txt`. Trivy y Syft necesitan una carpeta temporal en disco (`TMPDIR=./.tmp`) porque la imagen pesa ~4 GB.
+
+---
+
+## 1. Identificar la imagen
+- Digest: `sha256:feff11fe938fd963919e2f722ab747812f59e81b36223bb781eda69bc3305cb4`
+- La etiqueta OCI `org.opencontainers.image.revision` coincide con el commit del fork (afirmación del autor, no verificable).
+- El Dockerfile usa `FROM ubuntu:noble-20260410`: base fijada por tag, no por digest.
+
+## 2. Vulnerabilidades con Trivy 
+| CRITICAL | HIGH | MEDIUM | LOW |
+|---|---|---|---|
+| 41 | 517 | 5.871 | 1.414 |
+
+- 39 CRITICAL y 469 HIGH están en `linux-libc-dev` (cabeceras del kernel): no se ejecutan en un contenedor → riesgo no alcanzable.
+- HIGH reales con parche: `dbus` (CVE-2026-143951) y `glibc` (CVE-2026-136270).
+- `ipp-usb`: binario Go antiguo (82 CVEs), innecesario en un robot.
+- Secreto: clave `ssl-cert-snakeoil.key` generada en el build, compartida por todas las copias de la imagen.
+
+## 3. SBOM y Grype
+| Critical | High | Medium | Low | Negligible |
+|---|---|---|---|---|
+| 97 | 514 | 15.731 | 392 | 469 |
+
+Diferencias con Trivy:
+- Grype ignora `linux-libc-dev` por defecto (confirma que no es alcanzable).
+- Sus Critical están en binarios Go (`snapd`, `gosu`…) y paquetes Python instalados por apt (posibles falsos positivos por backports de Ubuntu).
+- En paquetes deb coinciden en un 98 %.
+
+## 4. Comparar inventarios y actualizar una dependencia
+
+**Fuente vs imagen:**
+El SBOM del repositorio casi no tiene componentes: los paquetes se instalan con `apt-get` durante el build. Hay que generar el SBOM del artefacto construido.
+
+**Actualización de la imagen base** (rama `update-base-image` del fork):
+
+```diff
+-FROM ubuntu:noble-20260410
++FROM ubuntu:noble-20261120.1@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+```
+
+Resultado (Grype, misma base de datos):
+
+| | Critical | High | Medium | Low | Total |
+|---|---|---|---|---|---|
+| v1 | 97 | 530 | 16.309 | 393 | 17.853 |
+| v2 | 97 | 514 | 15.873 | 383 | 17.391 |
+
+- 130 paquetes cambiaron de versión; `dbus` y `glibc` pasan a las versiones con parche y Trivy confirma que sus CVEs desaparecen.
+- Los Critical no cambian: están en binarios Go y paquetes Python.
+- El build no es reproducible: una línea cambiada actualizó 130 paquetes.
+- Comparar escaneos exige la misma base de datos: v1 pasó de 514 a 530 HIGH en 4 días sin cambiar.
+- El Dockerfile guarda una contraseña en `ENV PASSWD` (visible con `docker image inspect`).
+
+---
+

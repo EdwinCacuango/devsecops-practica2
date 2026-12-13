@@ -1,0 +1,11 @@
+# Claves privadas
+*.key
+
+# Carpeta temporal de Trivy/Syft
+.tmp/
+
+# JSON grandes: se suben comprimidos (.json.gz)
+**/trivy-report*.json
+**/grype-report*.json
+04-comparar-inventarios/sbom-v2.json
+03-sbom-grype/sbom.json

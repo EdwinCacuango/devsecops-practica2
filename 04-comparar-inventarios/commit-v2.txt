@@ -1,0 +1,1 @@
+71002a85ea46a6c9b7f48e387c9c910c078ce04e Update jazzy base image to noble-20261120.1 pinned by digest
