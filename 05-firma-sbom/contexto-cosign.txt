@@ -1,0 +1,16 @@
+  ______   ______        _______. __    _______ .__   __.
+ /      | /  __  \      /       ||  |  /  _____||  \ |  |
+|  ,----'|  |  |  |    |   (----`|  | |  |  __  |   \|  |
+|  |     |  |  |  |     \   \    |  | |  | |_ | |  . `  |
+|  `----.|  `--'  | .----)   |   |  | |  |__| | |  |\   |
+ \______| \______/  |_______/    |__|  \______| |__| \__|
+cosign: A tool for Container Signing, Verification and Storage in an OCI registry
+
+GitVersion:    v3.1.6
+GitCommit:     252f10a80ba871152a12e5ee324ad1e02c85d079
+GitTreeState:  clean
+BuildDate:     2026-11-25T21:32:12Z
+GoVersion:     go1.27.3
+Compiler:      gc
+Platform:      linux/amd64
+
