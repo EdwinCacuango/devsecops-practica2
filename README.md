@@ -78,16 +78,19 @@ Resultado (Grype, misma base de datos):
  cosign verify-blob --key ../05-firma-sbom/cosign.pub --bundle ../05-firma-sbom/sbom.bundle.json sbom-modified.json 2>&1 | tee verificacion-fallida.txt
  ```
 ## 8. Artefacto ROS 2 mínimo
-- Repositorio público de prueba: `EdwinCacuango/supply-chain-demo`, con `robot_node.py` (nodo ROS 2 mínimo de la diapositiva).
+- Repositorio público de prueba: [EdwinCacuango/supply-chain-demo](https://github.com/EdwinCacuango/supply-chain-demo), con [`robot_node.py`](https://github.com/EdwinCacuango/supply-chain-demo/blob/main/robot_node.py) (nodo ROS 2 mínimo de la diapositiva).
+
 
 ## 9–10. Workflow de build y proveniencia
-- `.github/workflows/provenance.yml`: ejecución manual (`workflow_dispatch`), permisos mínimos (`contents: read`, `id-token: write`, `attestations: write`), empaquetado de `robot_node.py` en `robot-demo.tar.gz`, attestation con `attest-build-provenance` y subida del artefacto.
+- Workflow: [`.github/workflows/provenance.yml`](https://github.com/EdwinCacuango/supply-chain-demo/blob/main/.github/workflows/provenance.yml): ejecución manual (`workflow_dispatch`), permisos mínimos (`contents: read`, `id-token: write`, `attestations: write`), empaquetado de `robot_node.py` en `robot-demo.tar.gz`, attestation con `attest-build-provenance` y subida del artefacto.
 - Versiones de Actions actualizadas respecto al enunciado (`checkout@v7`, `attest-build-provenance@v4`, `upload-artifact@v7`): GitHub retiró Node 20 de sus runners en septiembre de 2026.
 
+
 ## 11. Verificar la proveniencia
-- Workflow ejecutado (run `49314727451`); artefacto `robot-demo.tar.gz` (sha256 `1faa77ae…`).
+- Ejecución del workflow: [run 49314727451](https://github.com/EdwinCacuango/supply-chain-demo/actions/runs/49314727451); attestations del repositorio: [Attestations](https://github.com/EdwinCacuango/supply-chain-demo/attestations).
+- Artefacto `robot-demo.tar.gz` (sha256 `1faa77ae…`), incluido en `11-verificar-proveniencia/`.
 - `gh attestation verify` con `--repo` y `--signer-workflow`: `Verification succeeded` (SLSA v1, emisor OIDC de GitHub Actions, workflow `provenance.yml@refs/heads/main`).
-- El commit de la attestation (`9e135da`) coincide con el último commit del repositorio.
+- El commit de la attestation ([`9e135da`](https://github.com/EdwinCacuango/supply-chain-demo/commit/9e135da82adc93f957028f0e0a4bdb66173c0628)) coincide con el último commit del repositorio.
 - Copia modificada (sha256 `20507a5a…`): sin attestation en GitHub (HTTP 404) → la verificación falla (exit 1).
 
 ## 12. Gate de vulnerabilidades
