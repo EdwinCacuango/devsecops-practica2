@@ -1,0 +1,9 @@
+/11-verificar-proveniencia$ cp robot-demo.tar.gz tampered.tar.gz
+
+/11-verificar-proveniencia$ echo x >> tampered.tar.gz
+
+/11-verificar-proveniencia$ gh attestation verify tampered.tar.gz --repo EdwinCacuango/supply-chain-demo --signer-workflow EdwinCacuango/supply-chain-demo/.github/workflows/provenance.yml
+Loaded digest sha256:20507a5a5fa92f02b38b5fa09b5409b486eef2f3cc00c354474b077912426254 for file://tampered.tar.gz
+✗ Loading attestations from GitHub API failed
+
+Error: HTTP 404: Not Found (https://api.github.com/repos/EdwinCacuango/supply-chain-demo/attestations/sha256:20507a5a5fa92f02b38b5fa09b5409b486eef2f3cc00c354474b077912426254?per_page=30&predicate_type=https%3A%2F%2Fslsa.dev%2Fprovenance%2Fv1)
