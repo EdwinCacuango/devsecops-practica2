@@ -65,5 +65,10 @@ Resultado (Grype, misma base de datos):
 - Comparar escaneos exige la misma base de datos: v1 pasó de 514 a 530 HIGH en 4 días sin cambiar.
 - El Dockerfile guarda una contraseña en `ENV PASSWD` (visible con `docker image inspect`).
 
----
+## 5. Firmar el SBOM
+- SBOM de la imagen (`03-sbom-grype/sbom.json`) firmado con Cosign mediante un par de claves; la firma se registró en Rekor.
+- Verificación con `cosign.pub`: `Verified OK` (exit 0).
+- La firma prueba que el SBOM no cambió y quién lo firmó
+
+
 
