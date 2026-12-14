@@ -79,3 +79,8 @@ Resultado (Grype, misma base de datos):
  ```
 ## 8. Artefacto ROS 2 mínimo
 - Repositorio público de prueba: `EdwinCacuango/supply-chain-demo`, con `robot_node.py` (nodo ROS 2 mínimo de la diapositiva).
+
+## 9–10. Workflow de build y proveniencia
+- `.github/workflows/provenance.yml`: ejecución manual (`workflow_dispatch`), permisos mínimos (`contents: read`, `id-token: write`, `attestations: write`), empaquetado de `robot_node.py` en `robot-demo.tar.gz`, attestation con `attest-build-provenance` y subida del artefacto.
+- Versiones de Actions actualizadas respecto al enunciado (`checkout@v7`, `attest-build-provenance@v4`, `upload-artifact@v7`): GitHub retiró Node 20 de sus runners en septiembre de 2026.
+
