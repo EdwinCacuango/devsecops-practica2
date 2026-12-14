@@ -70,5 +70,10 @@ Resultado (Grype, misma base de datos):
 - Verificación con `cosign.pub`: `Verified OK` (exit 0).
 - La firma prueba que el SBOM no cambió y quién lo firmó
 
+## 6. Detectar manipulación
+- Copia del SBOM con una línea añadida, verificada con la firma original.
+- Resultado: `invalid signature` (exit ≠ 0). Cualquier cambio en el contenido invalida la firma.
 
-
+```bash
+ cosign verify-blob --key ../05-firma-sbom/cosign.pub --bundle ../05-firma-sbom/sbom.bundle.json sbom-modified.json 2>&1 | tee verificacion-fallida.txt
+ ```
