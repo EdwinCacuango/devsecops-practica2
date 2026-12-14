@@ -89,3 +89,8 @@ Resultado (Grype, misma base de datos):
 - `gh attestation verify` con `--repo` y `--signer-workflow`: `Verification succeeded` (SLSA v1, emisor OIDC de GitHub Actions, workflow `provenance.yml@refs/heads/main`).
 - El commit de la attestation (`9e135da`) coincide con el último commit del repositorio.
 - Copia modificada (sha256 `20507a5a…`): sin attestation en GitHub (HTTP 404) → la verificación falla (exit 1).
+
+## 12. Gate de vulnerabilidades
+- Imagen candidata: `ros2-vnc-local:jazzy-v2`. SBOM e informe generados antes del gate (evidencia aunque falle).
+- Gate estricto (`--severity HIGH,CRITICAL --exit-code 1`): exit 1 → `BLOQUEADO`; la etapa de despliegue no se ejecuta.
+- La política estricta bloquea por CVEs no alcanzables o sin parche (`linux-libc-dev`); es ilustrativa, no un umbral universal.
