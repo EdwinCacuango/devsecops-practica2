@@ -84,3 +84,8 @@ Resultado (Grype, misma base de datos):
 - `.github/workflows/provenance.yml`: ejecución manual (`workflow_dispatch`), permisos mínimos (`contents: read`, `id-token: write`, `attestations: write`), empaquetado de `robot_node.py` en `robot-demo.tar.gz`, attestation con `attest-build-provenance` y subida del artefacto.
 - Versiones de Actions actualizadas respecto al enunciado (`checkout@v7`, `attest-build-provenance@v4`, `upload-artifact@v7`): GitHub retiró Node 20 de sus runners en septiembre de 2026.
 
+## 11. Verificar la proveniencia
+- Workflow ejecutado (run `49314727451`); artefacto `robot-demo.tar.gz` (sha256 `1faa77ae…`).
+- `gh attestation verify` con `--repo` y `--signer-workflow`: `Verification succeeded` (SLSA v1, emisor OIDC de GitHub Actions, workflow `provenance.yml@refs/heads/main`).
+- El commit de la attestation (`9e135da`) coincide con el último commit del repositorio.
+- Copia modificada (sha256 `20507a5a…`): sin attestation en GitHub (HTTP 404) → la verificación falla (exit 1).
