@@ -77,3 +77,5 @@ Resultado (Grype, misma base de datos):
 ```bash
  cosign verify-blob --key ../05-firma-sbom/cosign.pub --bundle ../05-firma-sbom/sbom.bundle.json sbom-modified.json 2>&1 | tee verificacion-fallida.txt
  ```
+## 8. Artefacto ROS 2 mínimo
+- Repositorio público de prueba: `EdwinCacuango/supply-chain-demo`, con `robot_node.py` (nodo ROS 2 mínimo de la diapositiva).
